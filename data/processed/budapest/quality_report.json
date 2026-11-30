@@ -1,0 +1,77 @@
+{
+  "hourly_qc": {
+    "temp": {
+      "implausible": 0,
+      "missing_raw": 0
+    },
+    "precip": {
+      "implausible": 0,
+      "missing_raw": 0
+    },
+    "wind": {
+      "implausible": 0,
+      "missing_raw": 0
+    },
+    "sunshine": {
+      "implausible": 0,
+      "missing_raw": 0
+    },
+    "rh": {
+      "implausible": 0,
+      "missing_raw": 0
+    },
+    "pressure": {
+      "implausible": 0,
+      "missing_raw": 0
+    },
+    "cloud": {
+      "implausible": 0,
+      "missing_raw": 0
+    },
+    "radiation": {
+      "implausible": 0,
+      "missing_raw": 0
+    }
+  },
+  "interpolated_hours": {
+    "temp": 0,
+    "wind": 0,
+    "rh": 0,
+    "pressure": 0,
+    "cloud": 0
+  },
+  "months_total": 922,
+  "first_month": "1950-01",
+  "last_complete_month": "2026-10",
+  "months_below_full_coverage": {
+    "cov_temp": 0,
+    "cov_precip": 0,
+    "cov_wind": 0,
+    "cov_sunshine": 0,
+    "cov_rh": 0,
+    "cov_pressure": 0,
+    "cov_cloud": 0,
+    "cov_radiation": 0
+  },
+  "months_set_missing": {
+    "temp_mean": 0,
+    "precip_total": 0,
+    "wind_mean": 0,
+    "sunshine_total": 0,
+    "rh_mean": 0,
+    "pressure_mean": 0,
+    "cloud_mean": 0,
+    "radiation_mean": 0
+  },
+  "sunshine_clipped_to_daylight": 0,
+  "robust_outliers_flagged": [
+    {
+      "variable": "precip_total",
+      "month": "2013-03",
+      "value": 128.1,
+      "robust_z": 5.31
+    }
+  ],
+  "min_coverage": 0.97,
+  "hourly_records": 673920
+}

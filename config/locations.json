@@ -1,0 +1,65 @@
+{
+  "satu_mare": {
+    "name": "Satu Mare",
+    "name_hu": "Szatmárnémeti",
+    "country": "Romania",
+    "latitude": 47.79,
+    "longitude": 22.89,
+    "timezone": "Europe/Bucharest",
+    "enabled": true
+  },
+  "budapest": {
+    "name": "Budapest",
+    "name_hu": "Budapest",
+    "country": "Hungary",
+    "latitude": 47.5,
+    "longitude": 19.04,
+    "timezone": "Europe/Budapest",
+    "enabled": true
+  },
+  "szombathely": {
+    "name": "Szombathely",
+    "name_hu": "Szombathely",
+    "country": "Hungary",
+    "latitude": 47.23,
+    "longitude": 16.62,
+    "timezone": "Europe/Budapest",
+    "enabled": true
+  },
+  "london": {
+    "name": "London",
+    "name_hu": "London",
+    "country": "United Kingdom",
+    "latitude": 51.51,
+    "longitude": -0.13,
+    "timezone": "Europe/London",
+    "enabled": true
+  },
+  "moscow": {
+    "name": "Moscow",
+    "name_hu": "Moszkva",
+    "country": "Russia",
+    "latitude": 55.76,
+    "longitude": 37.62,
+    "timezone": "Europe/Moscow",
+    "enabled": true
+  },
+  "new_york": {
+    "name": "New York",
+    "name_hu": "New York",
+    "country": "United States",
+    "latitude": 40.71,
+    "longitude": -74.01,
+    "timezone": "America/New_York",
+    "enabled": true
+  },
+  "debrecen": {
+    "name": "Debrecen",
+    "name_hu": "Debrecen",
+    "country": "Hungary",
+    "latitude": 47.53,
+    "longitude": 21.63,
+    "timezone": "Europe/Budapest",
+    "enabled": false
+  }
+}

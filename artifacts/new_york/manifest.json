@@ -1,0 +1,91 @@
+{
+  "location": "new_york",
+  "created_utc": "2026-11-23T00:30:38+00:00",
+  "data_first_month": "1950-01",
+  "last_observed_month": "2026-10",
+  "issue_month": "2026-10",
+  "training_first_issue": "1964-12",
+  "max_horizon": 18,
+  "models": [
+    "lstm",
+    "xgboost",
+    "clim_all",
+    "clim_30",
+    "trend_30"
+  ],
+  "selected_config": {
+    "xgboost": {
+      "temp_mean": {
+        "window": 12,
+        "params": {
+          "max_depth": 3,
+          "min_child_weight": 20,
+          "reg_lambda": 30.0
+        },
+        "val_MAE": 1.1957197877020085,
+        "n_trees": 310
+      },
+      "precip_total": {
+        "window": 36,
+        "params": {
+          "max_depth": 1,
+          "min_child_weight": 20,
+          "reg_lambda": 30.0
+        },
+        "val_MAE": 38.3660366323251,
+        "n_trees": 246
+      },
+      "wind_mean": {
+        "window": 24,
+        "params": {
+          "max_depth": 1,
+          "min_child_weight": 20,
+          "reg_lambda": 30.0
+        },
+        "val_MAE": 0.7229978817052912,
+        "n_trees": 63
+      },
+      "sunshine_total": {
+        "window": 36,
+        "params": {
+          "max_depth": 3,
+          "min_child_weight": 20,
+          "reg_lambda": 30.0
+        },
+        "val_MAE": 23.584711388845246,
+        "n_trees": 29
+      }
+    },
+    "development_train_end": "1999-12",
+    "first_issue": "1964-12",
+    "lstm": {
+      "window": 36,
+      "hidden": 128,
+      "mean_skill": 0.012320793497704624,
+      "best_epochs": [
+        11,
+        11,
+        10
+      ]
+    }
+  },
+  "xgb_trees": {
+    "temp_mean": 22,
+    "precip_total": 211,
+    "wind_mean": 1,
+    "sunshine_total": 4
+  },
+  "lstm_best_epochs": [
+    11,
+    12,
+    11
+  ],
+  "interval_level": 0.8,
+  "versions": {
+    "python": "3.12.0",
+    "xgboost": "3.4.1",
+    "torch": "2.15.0+cpu",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.1"
+  }
+}

@@ -1,0 +1,11 @@
+,gain
+sunshine_total__rmean36,204.5138397216797
+cloud_mean__rmean60,160.3364715576172
+sunshine_total__rmean60,156.6844024658203
+target_sd30,153.26242065429688
+radiation_mean__rmean60,146.5989227294922
+sunshine_total__rmean120,122.67345428466797
+sunshine_total__rstd36,113.09954833984375
+target_trend_gap,95.51052856445312
+sunshine_total__rstd12,95.36944580078125
+wind_mean__rstd36,87.49768829345703

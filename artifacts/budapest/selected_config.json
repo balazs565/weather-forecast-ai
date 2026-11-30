@@ -1,0 +1,56 @@
+{
+  "xgboost": {
+    "temp_mean": {
+      "window": 12,
+      "params": {
+        "max_depth": 2,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0
+      },
+      "val_MAE": 1.5965169340576915,
+      "n_trees": 12
+    },
+    "precip_total": {
+      "window": 24,
+      "params": {
+        "max_depth": 3,
+        "min_child_weight": 100,
+        "reg_lambda": 30.0
+      },
+      "val_MAE": 22.75515809903268,
+      "n_trees": 4
+    },
+    "wind_mean": {
+      "window": 24,
+      "params": {
+        "max_depth": 2,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0
+      },
+      "val_MAE": 1.0552733840330444,
+      "n_trees": 62
+    },
+    "sunshine_total": {
+      "window": 36,
+      "params": {
+        "max_depth": 1,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0
+      },
+      "val_MAE": 26.472725885693542,
+      "n_trees": 120
+    }
+  },
+  "development_train_end": "1999-12",
+  "first_issue": "1964-12",
+  "lstm": {
+    "window": 12,
+    "hidden": 64,
+    "mean_skill": 0.006339348048144566,
+    "best_epochs": [
+      18,
+      16,
+      1
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "location": "Moscow, Russia",
+  "requested_latitude": 55.76,
+  "requested_longitude": 37.62,
+  "grid_latitude": 55.75,
+  "grid_longitude": 37.5,
+  "grid_elevation_m": 161.0,
+  "product": "era5",
+  "api": "https://archive-api.open-meteo.com/v1/archive",
+  "first_hour_utc": "1949-12-31T00:00:00+00:00",
+  "last_valid_hour_utc": "2026-11-16T23:00:00+00:00",
+  "units": {
+    "temp": "°C",
+    "precip": "mm",
+    "wind": "km/h",
+    "sunshine": "s",
+    "rh": "%",
+    "pressure": "hPa",
+    "cloud": "%",
+    "radiation": "W/m²"
+  },
+  "variables": [
+    {
+      "api_name": "temperature_2m",
+      "name": "temp",
+      "unit": "°C",
+      "semantics": "instantaneous"
+    },
+    {
+      "api_name": "precipitation",
+      "name": "precip",
+      "unit": "mm",
+      "semantics": "preceding-hour accumulation/mean"
+    },
+    {
+      "api_name": "wind_speed_10m",
+      "name": "wind",
+      "unit": "km/h",
+      "semantics": "instantaneous"
+    },
+    {
+      "api_name": "sunshine_duration",
+      "name": "sunshine",
+      "unit": "s",
+      "semantics": "preceding-hour accumulation/mean"
+    },
+    {
+      "api_name": "relative_humidity_2m",
+      "name": "rh",
+      "unit": "%",
+      "semantics": "instantaneous"
+    },
+    {
+      "api_name": "surface_pressure",
+      "name": "pressure",
+      "unit": "hPa",
+      "semantics": "instantaneous"
+    },
+    {
+      "api_name": "cloud_cover",
+      "name": "cloud",
+      "unit": "%",
+      "semantics": "instantaneous"
+    },
+    {
+      "api_name": "shortwave_radiation",
+      "name": "radiation",
+      "unit": "W/m²",
+      "semantics": "preceding-hour accumulation/mean"
+    }
+  ]
+}

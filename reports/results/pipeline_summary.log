@@ -1,0 +1,4 @@
+02:30:45 INFO pipeline: === Stage: summary (satu_mare) ===
+02:30:46 INFO src.evaluation.cross_location: Figure helyszinek_skill_osszehasonlitas.png
+02:30:46 INFO src.evaluation.cross_location: Cross-location summary for 5 locations
+02:30:46 INFO pipeline: === Stage summary finished in 1.2 s ===

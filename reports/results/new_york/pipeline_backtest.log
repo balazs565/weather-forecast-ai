@@ -1,0 +1,36 @@
+02:19:39 INFO pipeline: === Stage: backtest (new_york) ===
+02:20:12 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2009-12 trained in 24.6s, best epochs [17, 15, 13]
+02:20:12 INFO src.evaluation.backtest: Origin 2009-12: 12 issues, 4320 verified forecasts (29s)
+02:20:41 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2010-12 trained in 26.6s, best epochs [17, 14, 13]
+02:20:42 INFO src.evaluation.backtest: Origin 2010-12: 12 issues, 4320 verified forecasts (30s)
+02:21:13 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2011-12 trained in 27.8s, best epochs [15, 12, 11]
+02:21:14 INFO src.evaluation.backtest: Origin 2011-12: 12 issues, 4320 verified forecasts (32s)
+02:21:45 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2012-12 trained in 28.4s, best epochs [13, 13, 11]
+02:21:46 INFO src.evaluation.backtest: Origin 2012-12: 12 issues, 4320 verified forecasts (32s)
+02:22:17 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2013-12 trained in 27.1s, best epochs [15, 13, 10]
+02:22:17 INFO src.evaluation.backtest: Origin 2013-12: 12 issues, 4320 verified forecasts (32s)
+02:22:50 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2014-12 trained in 28.1s, best epochs [13, 13, 11]
+02:22:50 INFO src.evaluation.backtest: Origin 2014-12: 12 issues, 4320 verified forecasts (33s)
+02:23:22 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2015-12 trained in 28.3s, best epochs [12, 11, 10]
+02:23:23 INFO src.evaluation.backtest: Origin 2015-12: 12 issues, 4320 verified forecasts (33s)
+02:24:10 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2016-12 trained in 43.4s, best epochs [13, 11, 44]
+02:24:10 INFO src.evaluation.backtest: Origin 2016-12: 12 issues, 4320 verified forecasts (47s)
+02:24:41 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2017-12 trained in 28.4s, best epochs [12, 9, 9]
+02:24:42 INFO src.evaluation.backtest: Origin 2017-12: 12 issues, 4320 verified forecasts (32s)
+02:25:16 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2018-12 trained in 30.5s, best epochs [12, 11, 8]
+02:25:16 INFO src.evaluation.backtest: Origin 2018-12: 12 issues, 4320 verified forecasts (34s)
+02:25:47 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2019-12 trained in 27.4s, best epochs [9, 9, 9]
+02:25:47 INFO src.evaluation.backtest: Origin 2019-12: 12 issues, 4320 verified forecasts (31s)
+02:26:32 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2020-12 trained in 41.6s, best epochs [11, 10, 39]
+02:26:32 INFO src.evaluation.backtest: Origin 2020-12: 12 issues, 4320 verified forecasts (45s)
+02:26:59 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2021-12 trained in 24.1s, best epochs [11, 11, 8]
+02:26:59 INFO src.evaluation.backtest: Origin 2021-12: 12 issues, 4320 verified forecasts (27s)
+02:27:44 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2022-12 trained in 42.7s, best epochs [32, 34, 23]
+02:27:44 INFO src.evaluation.backtest: Origin 2022-12: 12 issues, 4320 verified forecasts (45s)
+02:28:18 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2023-12 trained in 31.4s, best epochs [10, 36, 8]
+02:28:18 INFO src.evaluation.backtest: Origin 2023-12: 12 issues, 4320 verified forecasts (34s)
+02:29:07 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2024-12 trained in 46.6s, best epochs [35, 9, 54]
+02:29:07 INFO src.evaluation.backtest: Origin 2024-12: 12 issues, 3760 verified forecasts (49s)
+02:30:06 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=2025-12 trained in 57.4s, best epochs [48, 34, 50]
+02:30:07 INFO src.evaluation.backtest: Origin 2025-12: 10 issues, 1100 verified forecasts (60s)
+02:30:09 INFO pipeline: === Stage backtest finished in 629.3 s ===

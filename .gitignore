@@ -1,0 +1,9 @@
+# Local environment and tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+
+# Raw hourly API downloads (re-created by `python -m src.pipeline data`); the app only needs data/processed/
+data/raw/

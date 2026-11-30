@@ -1,0 +1,18 @@
+20:46:14 INFO pipeline: === Stage: figures (london) ===
+20:46:15 INFO src.visualization.figures: Figure 01_eves_homerseklet_trend.png
+20:46:15 INFO src.visualization.figures: Figure 02_evszakos_menet_normalperiodusok.png
+20:46:15 INFO src.visualization.figures: Figure 03_csapadek_variabilitas.png
+20:46:15 INFO src.visualization.figures: Figure 04_szel_napfeny_trend.png
+20:46:16 INFO src.visualization.figures: Figure 05_mae_horizont_szerint.png
+20:46:16 INFO src.visualization.figures: Figure 06_skill_horizont_szerint.png
+20:46:16 INFO src.visualization.figures: Figure 09_intervallum_lefedettseg.png
+20:46:17 INFO src.visualization.figures: Figure 12_bias_horizont_szerint.png
+20:46:17 INFO src.visualization.figures: Figure 07_megfigyelt_vs_elorejelzett.png
+20:46:17 INFO src.visualization.figures: Figure 08_idosor_h12_xgboost.png
+20:46:18 INFO src.visualization.figures: Figure 08_idosor_h12_lstm.png
+20:46:18 INFO src.visualization.figures: Figure 10_elorejelzes_18_honap.png
+20:46:18 INFO src.visualization.figures: Figure 11_xgb_jellemzo_fontossag_temp_mean.png
+20:46:18 INFO src.visualization.figures: Figure 11_xgb_jellemzo_fontossag_precip_total.png
+20:46:19 INFO src.visualization.figures: Figure 11_xgb_jellemzo_fontossag_wind_mean.png
+20:46:19 INFO src.visualization.figures: Figure 11_xgb_jellemzo_fontossag_sunshine_total.png
+20:46:19 INFO pipeline: === Stage figures finished in 5.0 s ===

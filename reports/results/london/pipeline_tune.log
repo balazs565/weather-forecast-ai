@@ -1,0 +1,28 @@
+20:38:12 INFO pipeline: === Stage: tune (london) ===
+20:38:16 INFO src.training.tune: Development: first issue 1964-12, train cutoff 1999-12, validation targets 2000-01..2009-12
+20:38:22 INFO src.training.tune: XGB temp_mean window=12 done; best so far {'window': 12, 'params': {'max_depth': 1, 'min_child_weight': 100, 'reg_lambda': 30.0}, 'val_MAE': 0.937805163307739, 'n_trees': 148}
+20:38:30 INFO src.training.tune: XGB temp_mean window=24 done; best so far {'window': 24, 'params': {'max_depth': 2, 'min_child_weight': 20, 'reg_lambda': 1.0}, 'val_MAE': 0.9333683440286014, 'n_trees': 11}
+20:38:38 INFO src.training.tune: XGB temp_mean window=36 done; best so far {'window': 24, 'params': {'max_depth': 2, 'min_child_weight': 20, 'reg_lambda': 1.0}, 'val_MAE': 0.9333683440286014, 'n_trees': 11}
+20:39:00 INFO src.training.tune: XGB precip_total window=12 done; best so far {'window': 12, 'params': {'max_depth': 1, 'min_child_weight': 20, 'reg_lambda': 1.0}, 'val_MAE': 22.20701430494376, 'n_trees': 245}
+20:39:20 INFO src.training.tune: XGB precip_total window=24 done; best so far {'window': 24, 'params': {'max_depth': 3, 'min_child_weight': 20, 'reg_lambda': 1.0}, 'val_MAE': 21.7530768674363, 'n_trees': 21}
+20:39:44 INFO src.training.tune: XGB precip_total window=36 done; best so far {'window': 24, 'params': {'max_depth': 3, 'min_child_weight': 20, 'reg_lambda': 1.0}, 'val_MAE': 21.7530768674363, 'n_trees': 21}
+20:39:49 INFO src.training.tune: XGB wind_mean window=12 done; best so far {'window': 12, 'params': {'max_depth': 2, 'min_child_weight': 100, 'reg_lambda': 1.0}, 'val_MAE': 1.643878078622428, 'n_trees': 4}
+20:39:54 INFO src.training.tune: XGB wind_mean window=24 done; best so far {'window': 24, 'params': {'max_depth': 3, 'min_child_weight': 20, 'reg_lambda': 1.0}, 'val_MAE': 1.6409616610958802, 'n_trees': 2}
+20:40:00 INFO src.training.tune: XGB wind_mean window=36 done; best so far {'window': 24, 'params': {'max_depth': 3, 'min_child_weight': 20, 'reg_lambda': 1.0}, 'val_MAE': 1.6409616610958802, 'n_trees': 2}
+20:40:06 INFO src.training.tune: XGB sunshine_total window=12 done; best so far {'window': 12, 'params': {'max_depth': 1, 'min_child_weight': 20, 'reg_lambda': 30.0}, 'val_MAE': 22.752716812831455, 'n_trees': 55}
+20:40:12 INFO src.training.tune: XGB sunshine_total window=24 done; best so far {'window': 12, 'params': {'max_depth': 1, 'min_child_weight': 20, 'reg_lambda': 30.0}, 'val_MAE': 22.752716812831455, 'n_trees': 55}
+20:40:19 INFO src.training.tune: XGB sunshine_total window=36 done; best so far {'window': 36, 'params': {'max_depth': 1, 'min_child_weight': 100, 'reg_lambda': 30.0}, 'val_MAE': 22.613920432631588, 'n_trees': 51}
+20:40:25 INFO src.models.lstm_model: LSTM(window=12, hidden=64) cutoff=1999-12 trained in 4.7s, best epochs [3, 5, 4]
+20:40:25 INFO src.training.tune: LSTM window=12 hidden=64 mean skill 0.0036 (6s)
+20:40:32 INFO src.models.lstm_model: LSTM(window=12, hidden=128) cutoff=1999-12 trained in 6.3s, best epochs [4, 4, 4]
+20:40:32 INFO src.training.tune: LSTM window=12 hidden=128 mean skill 0.0030 (6s)
+20:40:39 INFO src.models.lstm_model: LSTM(window=24, hidden=64) cutoff=1999-12 trained in 7.3s, best epochs [3, 5, 4]
+20:40:39 INFO src.training.tune: LSTM window=24 hidden=64 mean skill 0.0038 (7s)
+20:40:49 INFO src.models.lstm_model: LSTM(window=24, hidden=128) cutoff=1999-12 trained in 10.1s, best epochs [4, 4, 4]
+20:40:49 INFO src.training.tune: LSTM window=24 hidden=128 mean skill 0.0032 (10s)
+20:41:00 INFO src.models.lstm_model: LSTM(window=36, hidden=64) cutoff=1999-12 trained in 10.6s, best epochs [3, 5, 20]
+20:41:00 INFO src.training.tune: LSTM window=36 hidden=64 mean skill 0.0018 (11s)
+20:41:12 INFO src.models.lstm_model: LSTM(window=36, hidden=128) cutoff=1999-12 trained in 12.1s, best epochs [4, 4, 4]
+20:41:12 INFO src.training.tune: LSTM window=36 hidden=128 mean skill 0.0030 (12s)
+20:41:12 INFO src.training.tune: Selected configuration: {"xgboost": {"temp_mean": {"window": 24, "params": {"max_depth": 2, "min_child_weight": 20, "reg_lambda": 1.0}, "val_MAE": 0.9333683440286014, "n_trees": 11}, "precip_total": {"window": 24, "params": {"max_depth": 3, "min_child_weight": 20, "reg_lambda": 1.0}, "val_MAE": 21.7530768674363, "n_trees": 21}, "wind_mean": {"window": 24, "params": {"max_depth": 3, "min_child_weight": 20, "reg_lambda": 1.0}, "val_MAE": 1.6409616610958802, "n_trees": 2}, "sunshine_total": {"window": 36, "params": {"max_depth": 1, "min_child_weight": 100, "reg_lambda": 30.0}, "val_MAE": 22.613920432631588, "n_trees": 51}}, "development_train_end": "1999-12", "first_issue": "1964-12", "lstm": {"window": 24, "hidden": 64, "mean_skill": 0.003762348083453937, "best_epochs": [3, 5, 4]}}
+20:41:12 INFO pipeline: === Stage tune finished in 180.4 s ===

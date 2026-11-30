@@ -1,0 +1,15 @@
+channel,mean,std
+temp_mean__sanom,0.29937375,1.0279313
+precip_total__sanom,0.081266664,1.0717694
+wind_mean__sanom,0.0042610643,1.0627682
+sunshine_total__sanom,-0.03619069,1.0954028
+rh_mean__sanom,-0.026143618,1.0819303
+pressure_mean__sanom,0.0149357105,1.0512372
+cloud_mean__sanom,0.025676994,1.0894169
+radiation_mean__sanom,-0.038954563,1.0886605
+temp_mean__rmean120,0.23592336,0.22752619
+precip_total__rmean120,0.0643117,0.10424749
+wind_mean__rmean120,0.010686982,0.111772604
+sunshine_total__rmean120,-0.048454892,0.22657737
+month_sin,3.3470713e-12,0.7071078
+month_cos,3.3470713e-12,0.7071078

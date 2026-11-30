@@ -1,0 +1,4 @@
+20:42:50 INFO pipeline: === Stage: final (budapest) ===
+20:43:12 INFO src.models.lstm_model: LSTM(window=12, hidden=64) cutoff=2026-10 trained in 12.6s, best epochs [15, 14, 10]
+20:43:13 INFO src.training.train_final: Saved production models for issue month 2026-10
+20:43:14 INFO pipeline: === Stage final finished in 23.7 s ===

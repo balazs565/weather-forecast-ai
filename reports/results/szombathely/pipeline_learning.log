@@ -1,0 +1,23 @@
+15:20:23 INFO pipeline: === Stage: learning (szombathely) ===
+15:20:35 INFO src.evaluation.learning_process: LSTM initial: early stopping keeps epoch 1 (halts at 26)
+15:20:38 INFO src.evaluation.learning_process: XGB initial temp_mean: early stopping keeps 1 trees
+15:20:41 INFO src.evaluation.learning_process: XGB initial precip_total: early stopping keeps 2 trees
+15:20:44 INFO src.evaluation.learning_process: XGB initial wind_mean: early stopping keeps 2 trees
+15:20:47 INFO src.evaluation.learning_process: XGB initial sunshine_total: early stopping keeps 4 trees
+15:20:56 INFO src.evaluation.learning_process: LSTM final: early stopping keeps epoch 14 (halts at 44)
+15:20:59 INFO src.evaluation.learning_process: XGB final temp_mean: early stopping keeps 25 trees
+15:21:02 INFO src.evaluation.learning_process: XGB final precip_total: early stopping keeps 1 trees
+15:21:04 INFO src.evaluation.learning_process: XGB final wind_mean: early stopping keeps 12 trees
+15:21:08 INFO src.evaluation.learning_process: XGB final sunshine_total: early stopping keeps 60 trees
+15:21:18 INFO src.evaluation.learning_process: LSTM final_2009: early stopping keeps epoch 16 (halts at 46)
+15:21:21 INFO src.evaluation.learning_process: XGB final_2009 temp_mean: early stopping keeps 2 trees
+15:21:24 INFO src.evaluation.learning_process: XGB final_2009 precip_total: early stopping keeps 13 trees
+15:21:28 INFO src.evaluation.learning_process: XGB final_2009 wind_mean: early stopping keeps 64 trees
+15:21:31 INFO src.evaluation.learning_process: XGB final_2009 sunshine_total: early stopping keeps 52 trees
+15:21:31 INFO src.evaluation.learning_process: Learning-process experiment finished in 65s
+15:21:31 INFO src.visualization.figures: Figure 13_lstm_tanulasi_gorbek.png
+15:21:32 INFO src.visualization.figures: Figure 14_lstm_skill_epochonkent.png
+15:21:32 INFO src.visualization.figures: Figure 15_xgb_tanulasi_gorbek.png
+15:21:33 INFO src.visualization.figures: Figure 16_lstm_ket_fazis.png
+15:21:33 INFO src.visualization.figures: Figure 17_lstm_pillanatkepek.png
+15:21:33 INFO pipeline: === Stage learning finished in 70.1 s ===

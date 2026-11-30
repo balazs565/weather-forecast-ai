@@ -1,0 +1,11 @@
+{
+  "temp_trend_per_decade": 0.2208838776258828,
+  "years": [
+    1950,
+    2025
+  ],
+  "annual_precip_mean": 1101.792105263158,
+  "annual_precip_cv": 0.15224286496057107,
+  "wind_mean_trend_per_decade": -0.12493969924812032,
+  "sunshine_total_trend_per_decade": -5.453469583048507
+}
