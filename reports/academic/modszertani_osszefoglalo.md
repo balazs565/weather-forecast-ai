@@ -455,7 +455,11 @@ Főbb megfigyelések:
    Moszkvában a felmelegedés a legerősebb (+0,40 °C / évtized), de a változékonyság is a legnagyobb (Klim-30 MAE
    2,06 °C), ezért ott a trend extrapolálása megbízhatatlan. Az erősen regularizált gépi tanulási modellek a
    klimatológia felé húzott becslésükkel és a 10 éves gördülő anomáliák felhasználásával a torzítás egy részét
-   az extrapolációs zaj nélkül korrigálják. Ez hat helyszínből levont leíró megfigyelés, nem statisztikailag
+   az extrapolációs zaj nélkül korrigálják. Az XGBoostnál ennek nagy része már a tanítás előtti állandó
+   kiindulóértékben (a tanítóévek átlagos anomáliájában) benne van: Londonban, Moszkvában és New Yorkban a 0 fás
+   XGBoost hőmérséklet-skillje gyakorlatilag megegyezik a betanított modellével (9.10. fejezet). Az
+   XGBoost előnye a Trend-30-cal szemben ott tehát egy robusztus, állandó torzításkorrekcióból ered, nem a fák
+   által megtanult összefüggésekből. Ez hat helyszínből levont leíró megfigyelés, nem statisztikailag
    tesztelt összefüggés. Szombathelyt az összefüggés megfogalmazása után vettük fel; eredménye (0,60-as arány,
    működő trend) összhangban van vele, de ez is csak egyetlen további pont.
 3. **Csapadék:** következetes javulás nincs. Szignifikáns javulás csak Szatmárnémetiben (LSTM +1,8%) látszik,
@@ -503,6 +507,18 @@ a legutóbbi évekkel együtt. A tanulás menete a következő lépésekben írh
    kiindulópontja a tanítóminta átlagos anomáliája. A napfénytartamnál ez −0,35 szórásnyi, mert a
    tanítóidőszak elején (1960-as–70-es évek) kevesebb volt a napsütés, mint később. Ezért az XGBoost
    napfénytartam-becslése 0 fánál 10 órával a Klim-30 alatt van, és a skill −13,3%.
+   A teljes 2010–2026-os gördülő backtestet a tanítatlan modellekkel is megismételtük (`python -m src.pipeline
+   untrained`; ugyanazok a kiindulópontok és előrejelzések, változónként 3483 ellenőrzött becslés). A
+   tanítatlan LSTM skillje mind a négy változónál −0,3% és 0,0% között van. A 0 fás XGBoost hőmérséklet-skillje
+   viszont már **+9,5%** [+7,0; +11,5]: melegedő éghajlatban a tanítóévek átlagos anomáliája pozitív (a
+   végleges modellben +0,27 szórásnyi), így az állandó kiindulóérték önmagában is a felmelegedés irányába tolja
+   a becslést. A fák ezt +12,5%-ra javítják, vagyis a betanított XGBoost hőmérséklet-skilljének nagyobbik része
+   már tanítás előtt megvan. A csapadéknál a 0 fás XGBoost szignifikánsan rosszabb a Klim-30-nál (−1,2%).
+   A többi helyszínen ugyanez a kép. A tanítatlan LSTM skillje minden helyszínen és változónál abszolút értékben
+   legfeljebb 0,4%. A 0 fás XGBoost hőmérséklet-skillje +4,7% (New York) és +9,8% (Szombathely) között van;
+   Londonban, Moszkvában és New Yorkban gyakorlatilag megegyezik a betanított modellével (+6,6% és +6,4%,
+   +6,3% és +6,7%, +4,7% és +3,8%), vagyis ott a fák a hőmérsékletnél alig adnak hozzá valamit.
+   A webalkalmazás „Hogyan tanult?” oldala ezt minden helyszínre, a következő 18 hónap becslésével együtt mutatja.
 2. **Tanulás és túltanulás.** A tanítóhiba folyamatosan csökken: a végleges LSTM-nél 1,19-ről 0,95-re,
    a kezdeti beállításnál 1,21-ről 0,60-ra a 120. epochig. A háló tehát egyre jobban „megjegyzi” a
    tanítóadatokat. A 2000–2009-es validációs hiba viszont érdemben nem csökken a klimatológia szintje (1,23)

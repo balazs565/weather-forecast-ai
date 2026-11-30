@@ -73,6 +73,12 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .wf-kpi { background: var(--wf-card); border:1px solid var(--wf-border); border-radius: 14px; padding: .8rem 1rem; }
 .wf-kpi .l { color: var(--wf-muted); font-size: .78rem; } .wf-kpi .v { color: var(--wf-ink); font-size: 1.35rem; font-weight: 650; }
 .wf-kpi .s { color: var(--wf-ink-2); font-size: .76rem; }
+.wf-ba { display:flex; align-items:flex-end; gap:.6rem; margin-top:.45rem; }
+.wf-ba .l { color: var(--wf-muted); font-size: .74rem; }
+.wf-ba .v { font-size: 1.6rem; font-weight: 650; line-height: 1.15; color: var(--wf-ink); font-variant-numeric: tabular-nums; }
+.wf-ba .v.before { color: var(--wf-ink-2); }
+.wf-ba .v span { font-size: .85rem; font-weight: 500; color: var(--wf-ink-2); margin-left: .2rem; }
+.wf-ba .arrow { color: var(--wf-muted); font-size: 1.1rem; padding-bottom: .3rem; }
 div[data-testid="stForm"] { background: var(--wf-card); border: 1px solid var(--wf-border); border-radius: 16px; padding: 1rem 1.1rem .4rem 1.1rem; }
 div[data-testid="stExpander"] details { border-radius: 12px; border-color: var(--wf-border); }
 .stTabs [data-baseweb="tab-list"] { gap: .25rem; }
@@ -275,6 +281,40 @@ def metric_card(var: str, row: dict, level: int, model: str) -> str:
     <span>A teljes időszak átlaga (1950 óta)</span><b>{fmt(clim_all, var)} {u}</b>
   </div>
   {status}
+</div>"""
+
+
+def _skill_text(skill: float, ci_low: float = np.nan, ci_high: float = np.nan) -> str:
+    """'+15,3% ✓' when significantly better than climatology, '−1,2% ↓' when significantly worse."""
+    if skill is None or np.isnan(skill):
+        return "–"
+    mark = " ✓" if ci_low > 0 else (" ↓" if ci_high < 0 else "")
+    return pct(skill) + mark
+
+
+def before_after_card(var: str, before: float, after: float, clim: float, skill_before: dict, skill_after: dict,
+                      accent: str) -> str:
+    """Card comparing the untrained and the trained model's estimate for one variable."""
+    u = unit(var)
+    sb = _skill_text(skill_before.get("skill", np.nan), skill_before.get("ci_low", np.nan),
+                     skill_before.get("ci_high", np.nan))
+    sa = _skill_text(skill_after.get("skill", np.nan), skill_after.get("ci_low", np.nan),
+                     skill_after.get("ci_high", np.nan))
+    return f"""
+<div class="wf-card">
+  <div class="wf-card-head">{VAR_ICON[var]} {html.escape(var_label(var))}</div>
+  <div class="wf-ba">
+    <div><div class="l">Tanítás előtt</div><div class="v before">{fmt(before, var)}<span>{u}</span></div></div>
+    <div class="arrow">→</div>
+    <div><div class="l">Tanítás után</div><div class="v" style="color:{accent}">{fmt(after, var)}<span>{u}</span></div></div>
+  </div>
+  <div class="wf-rows">
+    <span>30 éves átlag (ugyanez a hónap)</span><b>{fmt(clim, var)} {u}</b>
+    <span>Eltérés az átlagtól – előtte</span><b>{signed(before - clim, var)} {u}</b>
+    <span>Eltérés az átlagtól – utána</span><b>{signed(after - clim, var)} {u}</b>
+    <span>Backtest-skill 2010–2026 – előtte</span><b>{sb}</b>
+    <span>Backtest-skill 2010–2026 – utána</span><b>{sa}</b>
+  </div>
 </div>"""
 
 

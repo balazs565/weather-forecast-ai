@@ -108,6 +108,8 @@ időjárást a kaotikus változékonyság uralja; a kártyákon látható <b>ski
 horizonton a 2010–2026-os backtestekben valóban jobb volt-e a 30 éves klimatológiánál. Ahol nem, a becslést
 klimatológiai várakozásként érdemes kezelni.</div>""",
     unsafe_allow_html=True)
+st.page_link("app_pages/learning.py", label="Mit becsült volna a modell tanítás előtt? Összehasonlítás a „Hogyan tanult?” "
+             "oldalon", icon=":material/school:")
 
 # ---------------------------------------------------------------- model comparison
 st.markdown("### Az összes modell összehasonlítása erre a hónapra")

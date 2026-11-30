@@ -1,12 +1,13 @@
-"""How the models learned: replayed training, epoch by epoch and tree by tree."""
+"""How the models learned: untrained vs. trained models, and the training replayed step by step."""
 from __future__ import annotations
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.visualization.dashboard import (COLORS_DARK, DATE_AXIS, INK, VAR_SHORT, get_json, get_result, hero, kpi,
-                                         month_hu, num, pct, unit)
+from src.visualization.dashboard import (COLORS_DARK, DATE_AXIS, INK, VAR_SHORT, before_after_card, get_json,
+                                         get_result, hero, kpi, model_label, month_hu, num, pct, unit,
+                                         var_label)
 
 loc_key = st.session_state.get("active_location")
 if loc_key is None:
@@ -14,15 +15,115 @@ if loc_key is None:
 summary = get_json(loc_key, "learning")
 curves = get_result(loc_key, "learning_lstm_curves.csv")
 snaps = get_result(loc_key, "learning_lstm_snapshots.csv")
-xcurves = get_result(loc_key, "learning_xgb_curves.csv")
 xchecks = get_result(loc_key, "learning_xgb_checkpoints.csv")
+u_fc = get_result(loc_key, "untrained_forecast.csv")
+u_boot = get_result(loc_key, "untrained_skill_bootstrap.csv")
+u_h = get_result(loc_key, "untrained_metrics_by_horizon.csv")
+targets = ["temp_mean", "precip_total", "wind_mean", "sunshine_total"]
 
 hero("Hogyan tanultak a modellek?",
-     "A tanítás lépésről lépésre visszajátszva, a valódi folyamat pontos beállításaival és véletlenmagjaival: mit "
-     "becsültek a modellek a tanítás előtt, tanulás közben, amikor a korai leállítás megállította őket, és a végső "
-     "újratanítás után.",
-     ["Epoch = a tanítóadatok egyszeri bejárása", "Fa = egy boosting-lépés", "Referencia: 30 éves klimatológia"])
+     "Mit becsülnének a modellek tanítás előtt, és mit a betanítás után; majd a tanítás lépésről lépésre "
+     "visszajátszva, a valódi folyamat pontos beállításaival és véletlenmagjaival.",
+     ["Tanítás előtt = véletlen kezdősúlyok / 0 fa", "Epoch = a tanítóadatok egyszeri bejárása",
+      "Referencia: 30 éves klimatológia"])
 
+# ------------------------------------------------------------------ before vs after training
+st.markdown("## Tanítás előtt és után")
+if u_fc is None or u_boot is None or u_h is None:
+    st.info("Ehhez a helyszínhez még nem készült el a tanítatlan modellek kiértékelése.")
+    st.code(f"python -m src.pipeline untrained --location {loc_key}", language="bash")
+else:
+    st.markdown(
+        "A **tanítás előtti LSTM** ugyanaz a háló, ugyanazokkal a véletlen kezdősúlyokkal, amelyekből a tanítás "
+        "indul (azonos véletlenmagok), és ugyanazokat a bemeneteket kapja. A **tanítás előtti XGBoost** még egyetlen "
+        "fát sem tartalmaz: minden hónapra ugyanazt az állandó értéket adja, a tanítóévek átlagos eltérését a 30 éves "
+        "átlagtól. A **tanítás után** a ténylegesen használt, betanított modell. A skill a 2010–2026-os gördülő "
+        "backtestből származik, amelyet a tanítatlan modellekkel is lefuttattunk, pontosan ugyanazokra az "
+        "előrejelzésekre.")
+    families = [m for m in ("lstm", "xgboost") if f"{m}_untrained" in set(u_fc.model)]
+    months = sorted(u_fc.target_month.unique())
+    c1, c2 = st.columns([1.2, 1.8], vertical_alignment="bottom")
+    family = c1.segmented_control("Modell", families, default=families[0], format_func=model_label,
+                                  key="ba_model") or families[0]
+    default_m = "2027-08" if "2027-08" in months else months[min(9, len(months) - 1)]
+    target = c2.selectbox("Célhónap", months, index=months.index(default_m),
+                          format_func=lambda m: month_hu(pd.Period(m, "M")), key="ba_month")
+    accent = COLORS_DARK[family]
+    sel = u_fc[u_fc.target_month == target].set_index(["model", "variable"])
+    boot = u_boot.set_index(["model", "variable"])
+
+    def _boot(model: str, var: str) -> dict:
+        return boot.loc[(model, var)].to_dict() if (model, var) in boot.index else {}
+
+    cols = st.columns(4, gap="small")
+    for col, var in zip(cols, targets):
+        with col:
+            st.markdown(before_after_card(
+                var, float(sel.loc[(f"{family}_untrained", var), "pred"]), float(sel.loc[(family, var), "pred"]),
+                float(sel.loc[("clim_30", var), "pred"]), _boot(f"{family}_untrained", var), _boot(family, var),
+                accent), unsafe_allow_html=True)
+    issue = pd.Period(u_fc.issue_month.iloc[0], "M")
+    h = int((pd.Period(target, "M") - issue).n)
+    st.caption(f"Becslés {month_hu(issue)} adataiból, {h} hónapos horizont. Backtest-skill: az 1–18 hónapos "
+               "horizontokon együtt, a 30 éves klimatológiához képest; ✓ = szignifikánsan jobb, ↓ = szignifikánsan "
+               "rosszabb (95%-os blokk-bootstrap).")
+    if family == "xgboost":
+        st.caption("Az XGBoost állandó kiindulóértéke önmagában is eltolja a becslést: melegedő éghajlatban a 30 éves "
+                   "átlag lemarad, ezért a tanítóévek átlagos eltérése pozitív. A hőmérsékletnél így a skill egy "
+                   "része már tanítás előtt megvan; a fák ezt egészítik ki.")
+    else:
+        st.caption("A tanítás előtti LSTM kimenete kicsi, lényegében véletlen eltérés, ezért a becslése szinte "
+                   "pontosan a 30 éves átlag. Amit ezen felül tud, azt a tanítás során tanulta meg.")
+
+    var = st.segmented_control("Változó a grafikonokhoz", targets, default="temp_mean", format_func=VAR_SHORT.get,
+                               key="ba_var") or "temp_mean"
+    uu = unit(var)
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**A következő 18 hónap: eltérés a 30 éves átlagtól**")
+        fig = go.Figure()
+        for model, name, style in [(f"{family}_untrained", "Tanítás előtt", dict(color=INK["muted"], width=2, dash="dash")),
+                                   (family, "Tanítás után", dict(color=accent, width=3))]:
+            s = u_fc[(u_fc.model == model) & (u_fc.variable == var)].sort_values("horizon")
+            fig.add_trace(go.Scatter(x=pd.PeriodIndex(s.target_month, freq="M").to_timestamp(), y=s.pred - s.clim_30,
+                                     name=name, mode="lines+markers", line=style, marker=dict(size=6),
+                                     hovertemplate=f"%{{y:+.2f}} {uu}"))
+        fig.add_hline(y=0, line=dict(color=COLORS_DARK["clim_30"], width=1.5, dash="dot"),
+                      annotation_text="30 éves klimatológia", annotation_font_color=INK["muted"])
+        fig.add_vline(x=pd.Period(target, "M").to_timestamp(), line=dict(color=INK["secondary"], width=1, dash="dash"))
+        fig.update_layout(height=380, hovermode="x unified", yaxis_title=f"Becslés − 30 éves átlag ({uu})",
+                          xaxis=DATE_AXIS, legend=dict(y=1.1))
+        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    with right:
+        st.markdown("**Backtest-skill horizontonként (2010–2026)**")
+        fig = go.Figure()
+        for model, name, style in [(f"{family}_untrained", "Tanítás előtt", dict(color=INK["muted"], width=2, dash="dash")),
+                                   (family, "Tanítás után", dict(color=accent, width=3))]:
+            s = u_h[(u_h.model == model) & (u_h.variable == var)].sort_values("horizon")
+            fig.add_trace(go.Scatter(x=s.horizon, y=s.MAE_skill * 100, name=name, mode="lines+markers",
+                                     line=style, marker=dict(size=6)))
+        fig.add_hline(y=0, line=dict(color=COLORS_DARK["clim_30"], width=1.5, dash="dot"),
+                      annotation_text="30 éves klimatológia", annotation_font_color=INK["muted"])
+        fig.update_layout(height=380, hovermode="x unified",
+                          xaxis=dict(title="Előrejelzési horizont (hónap)", dtick=1, range=[0.5, 18.5]),
+                          yaxis_title="Skill a Klim-30-hoz (%)", legend=dict(y=1.1))
+        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+
+    with st.expander("Összesítő táblázat: backtest-skill tanítás előtt és után (összes horizont)"):
+        rows = []
+        for v in targets:
+            r = {"Változó": var_label(v)}
+            for m in ("lstm_untrained", "lstm", "xgboost_untrained", "xgboost"):
+                b = _boot(m, v)
+                label = f"{model_label(m.replace('_untrained', ''))} – {'előtte' if m.endswith('untrained') else 'utána'}"
+                r[label] = (f"{pct(b['skill'])} [{pct(b['ci_low'])}; {pct(b['ci_high'])}]" if b else "–")
+            rows.append(r)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.caption("Szögletes zárójelben a 95%-os blokk-bootstrap intervallum (célévekre vett újramintavételezés).")
+
+# ------------------------------------------------------------------ training replay
+st.divider()
+st.markdown("## A tanítás lépésről lépésre")
 if not summary or curves is None:
     st.info("Ehhez a helyszínhez még nem készült el a tanulási folyamat visszajátszása.")
     st.code(f"python -m src.pipeline learning --location {loc_key}", language="bash")
@@ -33,10 +134,10 @@ EXPERIMENTS = {
     "final": "Végleges beállítás · tanítás 1999-ig · ellenőrzés 2000–2009",
     "initial": "Kezdeti beállítás · tanítás 1999-ig · ellenőrzés 2000–2009",
 }
-targets = ["temp_mean", "precip_total", "wind_mean", "sunshine_total"]
 c1, c2 = st.columns([1.6, 1.4], vertical_alignment="bottom")
 exp = c1.selectbox("Kísérlet", [e for e in EXPERIMENTS if e in summary["lstm"]], format_func=EXPERIMENTS.get)
-var = c2.segmented_control("Változó", targets, default="temp_mean", format_func=VAR_SHORT.get) or "temp_mean"
+var = c2.segmented_control("Változó", targets, default="temp_mean", format_func=VAR_SHORT.get,
+                           key="replay_var") or "temp_mean"
 s = summary["lstm"][exp]
 best, halt = s["early_stopping_best_epoch"], s["early_stopping_halt_epoch"]
 u = unit(var)

@@ -1,0 +1,378 @@
+{
+  "location": "budapest",
+  "lstm": {
+    "initial": {
+      "window": 36,
+      "hidden": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 25,
+      "inner_validation_fraction": 0.15,
+      "seed": 11,
+      "inner_split_month": "1994-09",
+      "early_stopping_best_epoch": 1,
+      "early_stopping_halt_epoch": 26,
+      "skill_epoch0": {
+        "temp_mean": 0.0034675314050252037,
+        "precip_total": -0.0032160960860483367,
+        "wind_mean": -0.0022207130369296113,
+        "sunshine_total": 0.003814035280967132
+      },
+      "skill_at_best": {
+        "temp_mean": 0.004922567933809963,
+        "precip_total": -0.0012717593026154717,
+        "wind_mean": -0.0012269805448992255,
+        "sunshine_total": 0.0008923454242154572
+      },
+      "skill_last_epoch": {
+        "temp_mean": -0.10396479343777942,
+        "precip_total": -0.052724542760619775,
+        "wind_mean": -0.049157963961484974,
+        "sunshine_total": -0.06790179482679548
+      },
+      "skill_after_refit": {
+        "temp_mean": 0.005287030354393596,
+        "precip_total": -0.00021245886643428413,
+        "wind_mean": -0.0011860044553324567,
+        "sunshine_total": 0.0018152887676922136
+      },
+      "temp_offset_at_best": 0.034476231150964765,
+      "temp_offset_after_refit": 0.03313454471980285,
+      "best_external_val_epoch": 3,
+      "val_loss_climatology": 1.2067092657089233,
+      "train_loss_epoch0": 1.1600829362869263,
+      "train_loss_last": 0.5798221230506897
+    },
+    "final": {
+      "window": 12,
+      "hidden": 64,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.001,
+      "patience": 30,
+      "inner_validation_fraction": 0.25,
+      "seed": 11,
+      "inner_split_month": "1991-03",
+      "early_stopping_best_epoch": 18,
+      "early_stopping_halt_epoch": 48,
+      "skill_epoch0": {
+        "temp_mean": 0.0037587757656228904,
+        "precip_total": -0.0038493832172907805,
+        "wind_mean": -0.0025778905980660127,
+        "sunshine_total": 0.0035470157609411856
+      },
+      "skill_at_best": {
+        "temp_mean": -0.0253581573997943,
+        "precip_total": -0.0037837606377979505,
+        "wind_mean": -0.001838659339470361,
+        "sunshine_total": -0.04475850869326936
+      },
+      "skill_last_epoch": {
+        "temp_mean": -0.10546611018348839,
+        "precip_total": -0.07184549284491348,
+        "wind_mean": -0.015666963812745793,
+        "sunshine_total": -0.06626313801000672
+      },
+      "skill_after_refit": {
+        "temp_mean": 0.018311469775233458,
+        "precip_total": -0.0001969843199784993,
+        "wind_mean": -0.003385708781368235,
+        "sunshine_total": 0.021889490667498346
+      },
+      "temp_offset_at_best": -0.10630525061102308,
+      "temp_offset_after_refit": 0.1271570946033271,
+      "best_external_val_epoch": 0,
+      "val_loss_climatology": 1.2067092657089233,
+      "train_loss_epoch0": 1.1691738367080688,
+      "train_loss_last": 0.9754981398582458
+    },
+    "final_2009": {
+      "window": 12,
+      "hidden": 64,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.001,
+      "patience": 30,
+      "inner_validation_fraction": 0.25,
+      "seed": 11,
+      "inner_split_month": "1998-09",
+      "early_stopping_best_epoch": 16,
+      "early_stopping_halt_epoch": 46,
+      "skill_epoch0": {
+        "temp_mean": 0.006271699530170927,
+        "precip_total": -0.0007614321071667263,
+        "wind_mean": 0.0009650665010041415,
+        "sunshine_total": 0.0038330997424173008
+      },
+      "skill_at_best": {
+        "temp_mean": 0.003977241901337858,
+        "precip_total": 0.00048804697770543637,
+        "wind_mean": -0.00868063578699041,
+        "sunshine_total": -0.023568778125791168
+      },
+      "skill_last_epoch": {
+        "temp_mean": -0.06412884919221407,
+        "precip_total": -0.05432144490255486,
+        "wind_mean": -0.008821546721778928,
+        "sunshine_total": -0.0913397790074646
+      },
+      "skill_after_refit": {
+        "temp_mean": 0.09092159466014138,
+        "precip_total": -0.0009742116245898824,
+        "wind_mean": -0.003132457816657608,
+        "sunshine_total": 0.021009143279125397
+      },
+      "temp_offset_at_best": 0.015234602341829892,
+      "temp_offset_after_refit": 0.3518172850288484,
+      "best_external_val_epoch": 0,
+      "val_loss_climatology": 1.1768699884414673,
+      "train_loss_epoch0": 1.172287106513977,
+      "train_loss_last": 0.9998735785484314
+    }
+  },
+  "xgboost": {
+    "initial": {
+      "temp_mean": {
+        "window": 24,
+        "max_depth": 3,
+        "min_child_weight": 5,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.03,
+        "inner_validation_fraction": 0.15,
+        "base_score": -0.030051736,
+        "early_stopping_best_trees": 2,
+        "early_stopping_halt_trees": 102,
+        "skill_at_best": -0.006605011060977661,
+        "skill_at_max_trees": -0.1242025627293677,
+        "skill_after_refit": -0.011942944882729511,
+        "offset_at_best": -0.03371654432541156,
+        "offset_after_refit": -0.04639408530093563,
+        "best_external_val_trees": 38,
+        "val_rmse_climatology": 1.1464158173081649
+      },
+      "precip_total": {
+        "window": 24,
+        "max_depth": 3,
+        "min_child_weight": 5,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.03,
+        "inner_validation_fraction": 0.15,
+        "base_score": -0.006203573,
+        "early_stopping_best_trees": 1,
+        "early_stopping_halt_trees": 101,
+        "skill_at_best": 0.0006167592070813743,
+        "skill_at_max_trees": -0.0548256038918562,
+        "skill_after_refit": 0.0016674530554100508,
+        "offset_at_best": -0.17852794526230542,
+        "offset_after_refit": 0.9523297722888288,
+        "best_external_val_trees": 22,
+        "val_rmse_climatology": 1.0733890497565137
+      },
+      "wind_mean": {
+        "window": 24,
+        "max_depth": 3,
+        "min_child_weight": 5,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.03,
+        "inner_validation_fraction": 0.15,
+        "base_score": 0.0131567605,
+        "early_stopping_best_trees": 1,
+        "early_stopping_halt_trees": 101,
+        "skill_at_best": 0.005534619719143485,
+        "skill_at_max_trees": -0.03456310790540895,
+        "skill_after_refit": -0.0019864726560485657,
+        "offset_at_best": -0.0021086509234869203,
+        "offset_after_refit": 0.0361371513447079,
+        "best_external_val_trees": 19,
+        "val_rmse_climatology": 1.0140091654363965
+      },
+      "sunshine_total": {
+        "window": 24,
+        "max_depth": 3,
+        "min_child_weight": 5,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.03,
+        "inner_validation_fraction": 0.15,
+        "base_score": -0.12404441,
+        "early_stopping_best_trees": 9,
+        "early_stopping_halt_trees": 109,
+        "skill_at_best": -0.025949871626619103,
+        "skill_at_max_trees": -0.4205233199774019,
+        "skill_after_refit": -0.03631526831125065,
+        "offset_at_best": -2.6891357276307697,
+        "offset_after_refit": -3.370891484686478,
+        "best_external_val_trees": 6,
+        "val_rmse_climatology": 1.1542048362989439
+      }
+    },
+    "final": {
+      "temp_mean": {
+        "window": 12,
+        "max_depth": 2,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.02,
+        "inner_validation_fraction": 0.25,
+        "base_score": -0.088565074,
+        "early_stopping_best_trees": 12,
+        "early_stopping_halt_trees": 112,
+        "skill_at_best": -0.029157331873951975,
+        "skill_at_max_trees": -0.22471749727271706,
+        "skill_after_refit": -0.0058374418928852645,
+        "offset_at_best": -0.12861217630843913,
+        "offset_after_refit": -0.023961791053461863,
+        "best_external_val_trees": 14,
+        "val_rmse_climatology": 1.1464158173081649
+      },
+      "precip_total": {
+        "window": 24,
+        "max_depth": 3,
+        "min_child_weight": 100,
+        "reg_lambda": 30.0,
+        "learning_rate": 0.02,
+        "inner_validation_fraction": 0.25,
+        "base_score": 0.0422295,
+        "early_stopping_best_trees": 4,
+        "early_stopping_halt_trees": 104,
+        "skill_at_best": -0.0023584573044437285,
+        "skill_at_max_trees": -0.12068794071549571,
+        "skill_after_refit": 0.0021568274539571775,
+        "offset_at_best": 1.5530540388203795,
+        "offset_after_refit": 1.0464924188787186,
+        "best_external_val_trees": 29,
+        "val_rmse_climatology": 1.0733890497565137
+      },
+      "wind_mean": {
+        "window": 24,
+        "max_depth": 2,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.02,
+        "inner_validation_fraction": 0.25,
+        "base_score": -0.022210719,
+        "early_stopping_best_trees": 62,
+        "early_stopping_halt_trees": 162,
+        "skill_at_best": -0.0057062583442053505,
+        "skill_at_max_trees": -0.03361855306450123,
+        "skill_after_refit": -0.0026195455497648457,
+        "offset_at_best": -0.015600710388919832,
+        "offset_after_refit": 0.08057040281684234,
+        "best_external_val_trees": 0,
+        "val_rmse_climatology": 1.0140091654363965
+      },
+      "sunshine_total": {
+        "window": 36,
+        "max_depth": 1,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.02,
+        "inner_validation_fraction": 0.25,
+        "base_score": -0.20634301,
+        "early_stopping_best_trees": 120,
+        "early_stopping_halt_trees": 220,
+        "skill_at_best": -0.004336997648961338,
+        "skill_at_max_trees": -0.12209441169880275,
+        "skill_after_refit": -0.008145302449757752,
+        "offset_at_best": 0.413758380751164,
+        "offset_after_refit": -0.135567125060015,
+        "best_external_val_trees": 119,
+        "val_rmse_climatology": 1.1542048362989439
+      }
+    },
+    "final_2009": {
+      "temp_mean": {
+        "window": 12,
+        "max_depth": 2,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.02,
+        "inner_validation_fraction": 0.25,
+        "base_score": -0.027556147,
+        "early_stopping_best_trees": 6,
+        "early_stopping_halt_trees": 106,
+        "skill_at_best": -0.012437309663102969,
+        "skill_at_max_trees": -0.3966321439016247,
+        "skill_after_refit": 0.04613565592133262,
+        "offset_at_best": -0.04443750345953342,
+        "offset_after_refit": 0.16741505378981672,
+        "best_external_val_trees": 6,
+        "val_rmse_climatology": 1.083107910492145
+      },
+      "precip_total": {
+        "window": 24,
+        "max_depth": 3,
+        "min_child_weight": 100,
+        "reg_lambda": 30.0,
+        "learning_rate": 0.02,
+        "inner_validation_fraction": 0.25,
+        "base_score": 0.0018254562,
+        "early_stopping_best_trees": 102,
+        "early_stopping_halt_trees": 202,
+        "skill_at_best": -0.007995860360389573,
+        "skill_at_max_trees": -0.04594132331603662,
+        "skill_after_refit": 0.011687476340077052,
+        "offset_at_best": 0.6645744932091429,
+        "offset_after_refit": -0.9191051231928564,
+        "best_external_val_trees": 232,
+        "val_rmse_climatology": 1.2046056002243015
+      },
+      "wind_mean": {
+        "window": 24,
+        "max_depth": 2,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.02,
+        "inner_validation_fraction": 0.25,
+        "base_score": 0.02892316,
+        "early_stopping_best_trees": 4,
+        "early_stopping_halt_trees": 104,
+        "skill_at_best": -0.004803210860337748,
+        "skill_at_max_trees": -0.02515796293208461,
+        "skill_after_refit": 0.00011651357513697835,
+        "offset_at_best": 0.037793171328358015,
+        "offset_after_refit": 0.017373191159959223,
+        "best_external_val_trees": 17,
+        "val_rmse_climatology": 0.9217399378729567
+      },
+      "sunshine_total": {
+        "window": 36,
+        "max_depth": 1,
+        "min_child_weight": 100,
+        "reg_lambda": 1.0,
+        "learning_rate": 0.02,
+        "inner_validation_fraction": 0.25,
+        "base_score": -0.086797185,
+        "early_stopping_best_trees": 70,
+        "early_stopping_halt_trees": 170,
+        "skill_at_best": -0.013920240250447025,
+        "skill_at_max_trees": -0.054519689805636595,
+        "skill_after_refit": 0.00933595740217541,
+        "offset_at_best": -0.8500800936032851,
+        "offset_after_refit": 4.3869340268412005,
+        "best_external_val_trees": 126,
+        "val_rmse_climatology": 1.110710627135746
+      }
+    }
+  },
+  "experiments": {
+    "initial": {
+      "train_targets_until": "1999-12",
+      "validation": [
+        "2000-01",
+        "2009-12"
+      ]
+    },
+    "final": {
+      "train_targets_until": "1999-12",
+      "validation": [
+        "2000-01",
+        "2009-12"
+      ]
+    },
+    "final_2009": {
+      "train_targets_until": "2009-12",
+      "validation": [
+        "2010-01",
+        "2019-12"
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+19:54:25 INFO pipeline: === Stage: learning (budapest) ===
+19:54:34 INFO src.evaluation.untrained: Untrained-model backtest and forecast for budapest finished in 7s
+19:54:43 INFO src.evaluation.learning_process: LSTM initial: early stopping keeps epoch 1 (halts at 26)
+19:54:47 INFO src.evaluation.learning_process: XGB initial temp_mean: early stopping keeps 2 trees
+19:54:50 INFO src.evaluation.learning_process: XGB initial precip_total: early stopping keeps 1 trees
+19:54:53 INFO src.evaluation.learning_process: XGB initial wind_mean: early stopping keeps 1 trees
+19:54:56 INFO src.evaluation.learning_process: XGB initial sunshine_total: early stopping keeps 9 trees
+19:55:01 INFO src.evaluation.learning_process: LSTM final: early stopping keeps epoch 18 (halts at 48)
+19:55:04 INFO src.evaluation.learning_process: XGB final temp_mean: early stopping keeps 12 trees
+19:55:07 INFO src.evaluation.learning_process: XGB final precip_total: early stopping keeps 4 trees
+19:55:10 INFO src.evaluation.learning_process: XGB final wind_mean: early stopping keeps 62 trees
+19:55:14 INFO src.evaluation.learning_process: XGB final sunshine_total: early stopping keeps 120 trees
+19:55:20 INFO src.evaluation.learning_process: LSTM final_2009: early stopping keeps epoch 16 (halts at 46)
+19:55:23 INFO src.evaluation.learning_process: XGB final_2009 temp_mean: early stopping keeps 6 trees
+19:55:27 INFO src.evaluation.learning_process: XGB final_2009 precip_total: early stopping keeps 102 trees
+19:55:30 INFO src.evaluation.learning_process: XGB final_2009 wind_mean: early stopping keeps 4 trees
+19:55:33 INFO src.evaluation.learning_process: XGB final_2009 sunshine_total: early stopping keeps 70 trees
+19:55:33 INFO src.evaluation.learning_process: Learning-process experiment finished in 59s
+19:55:34 INFO src.visualization.figures: Figure 13_lstm_tanulasi_gorbek.png
+19:55:34 INFO src.visualization.figures: Figure 14_lstm_skill_epochonkent.png
+19:55:35 INFO src.visualization.figures: Figure 15_xgb_tanulasi_gorbek.png
+19:55:35 INFO src.visualization.figures: Figure 16_lstm_ket_fazis.png
+19:55:35 INFO src.visualization.figures: Figure 17_lstm_pillanatkepek.png
+19:55:35 INFO pipeline: === Stage learning finished in 70.7 s ===

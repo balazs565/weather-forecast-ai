@@ -1,0 +1,17 @@
+variable,model,skill,ci_low,ci_high,p_not_better,n,n_years
+temp_mean,lstm_untrained,-0.0028831,-0.0035276,-0.0022735,1,3483,17
+temp_mean,lstm,0.15312,0.10959,0.18992,0,3483,17
+temp_mean,xgboost_untrained,0.094743,0.070142,0.11504,0,3483,17
+temp_mean,xgboost,0.12502,0.085721,0.15978,0,3483,17
+precip_total,lstm_untrained,-0.00012686,-0.00089,0.00058836,0.621,3483,17
+precip_total,lstm,0.017945,0.0052429,0.030667,0.0045,3483,17
+precip_total,xgboost_untrained,-0.012417,-0.020754,-0.0043876,0.9985,3483,17
+precip_total,xgboost,-6.2597e-06,-0.012313,0.01217,0.4995,3483,17
+wind_mean,lstm_untrained,-0.0014777,-0.0038525,0.0010569,0.887,3483,17
+wind_mean,lstm,-0.00053416,-0.0043827,0.0028541,0.5795,3483,17
+wind_mean,xgboost_untrained,0.0014285,-0.0042653,0.0065071,0.2995,3483,17
+wind_mean,xgboost,0.018187,0.0061512,0.031531,0.0015,3483,17
+sunshine_total,lstm_untrained,-0.0021268,-0.0038777,-0.00051532,0.998,3483,17
+sunshine_total,lstm,0.03489,-0.010786,0.077188,0.0705,3483,17
+sunshine_total,xgboost_untrained,-0.0024853,-0.0063143,0.00097868,0.912,3483,17
+sunshine_total,xgboost,0.032845,-0.0049939,0.069435,0.053,3483,17

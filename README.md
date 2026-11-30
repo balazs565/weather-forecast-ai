@@ -73,7 +73,8 @@ root with the virtual environment active.
 | Production models | `python -m src.pipeline final` | `artifacts/<loc>/models/*`, `intervals.json`, `manifest.json` | ~40 s |
 | Figures and tables | `python -m src.pipeline figures` | `reports/figures/<loc>/*.png`, `reports/academic/eredmenyek_tablazatok_<loc>.md` | ~10 s |
 | Everything | `python -m src.pipeline all --location satu_mare` | all of the above | ~14 min |
-| Learning process | `python -m src.pipeline learning` | `reports/results/<loc>/learning_*.csv`, figures 13–17 (how the models learned, epoch by epoch and tree by tree) | ~1.5 min |
+| Learning process | `python -m src.pipeline learning` | `reports/results/<loc>/learning_*.csv`, figures 13–17 (how the models learned, epoch by epoch and tree by tree), plus everything from `untrained` | ~1.5 min |
+| Untrained models only | `python -m src.pipeline untrained` | `reports/results/<loc>/untrained_*.csv`: what the models forecast before training (LSTM with its initial random weights, XGBoost with 0 trees) and the 2010–2026 backtest repeated with them | ~10 s |
 | Cross-location comparison | `python -m src.pipeline summary` | `reports/results/cross_location_summary.csv`, `reports/academic/helyszinek_osszehasonlitasa.md`, `reports/figures/helyszinek_skill_osszehasonlitas.png` | ~2 s |
 
 Every stage except `summary` takes `--location <key>` (default `satu_mare`). Add `--skip-lstm` for a faster run

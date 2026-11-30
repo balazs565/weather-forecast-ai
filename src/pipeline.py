@@ -10,7 +10,8 @@ Usage (from the project root, with the virtual environment active):
     python -m src.pipeline figures   --location satu_mare   # academic figures + tables
     python -m src.pipeline all       --location satu_mare   # everything above in order
     python -m src.pipeline summary                          # compare all trained locations
-    python -m src.pipeline learning  --location satu_mare   # how the models learned (curves, snapshots)
+    python -m src.pipeline learning  --location satu_mare   # how the models learned (incl. untrained models)
+    python -m src.pipeline untrained --location satu_mare   # only: untrained-model forecasts and backtest
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import time
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Long-term monthly weather estimation pipeline")
     parser.add_argument("stage", choices=["data", "tune", "backtest", "metrics", "final", "figures", "summary",
-                                          "learning", "all"])
+                                          "learning", "untrained", "all"])
     parser.add_argument("--location", default="satu_mare")
     parser.add_argument("--force-download", action="store_true")
     parser.add_argument("--skip-lstm", action="store_true", help="Skip the (slower) LSTM model")
@@ -58,9 +59,14 @@ def main(argv: list[str] | None = None) -> None:
             run_cross_location_summary()
         elif stage == "learning":
             from src.evaluation.learning_process import run_learning_process
+            from src.evaluation.untrained import run_untrained
             from src.visualization.learning_figures import make_learning_figures
+            run_untrained(args.location)
             run_learning_process(args.location)
             make_learning_figures(args.location)
+        elif stage == "untrained":
+            from src.evaluation.untrained import run_untrained
+            run_untrained(args.location)
         log.info("=== Stage %s finished in %.1f s ===", stage, time.time() - t0)
 
 

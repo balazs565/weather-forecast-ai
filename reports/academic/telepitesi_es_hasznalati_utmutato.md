@@ -54,8 +54,9 @@ A felület magyar nyelvű (tizedesvessző, magyar dátumformátum).
 3. **Történeti adatok** – a teljes 1950 óta tartó idősor, trendek, évszakos menet, anomália-hőtérkép, adatminőség.
 4. **Modellértékelés** – a backtest összes mutatója horizont szerint, szignifikancia, megfigyelt–becsült ábrák,
    a helyszínek összehasonlítása.
-5. **Hogyan tanult?** – a tanítás lépésenkénti visszajátszása (tanulási görbék, a két tanítási fázis, a becslések
-   változása epochonként); csak azokon a helyszíneken, ahol a `learning` lépés lefutott.
+5. **Hogyan tanult?** – a tanítatlan és a betanított modellek összevetése (mit becsülne a modell tanítás előtt,
+   és milyen eredményt érne el a backtestben), majd a tanítás lépésenkénti visszajátszása (tanulási görbék, a két
+   tanítási fázis, a becslések változása epochonként). A `python -m src.pipeline learning` lépés készíti.
 6. **Módszertan** – a módszertan és a korlátok rövid összefoglalása.
 
 ## A teljes kutatási folyamat újrafuttatása
