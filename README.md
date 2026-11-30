@@ -9,6 +9,9 @@ Romania, and tests whether machine learning (XGBoost, LSTM) beats simple **histo
 > comes with an empirically calibrated prediction interval and with the model's measured backtest skill at that
 > horizon. Every number in the app, the figures and the tables comes from the trained models and real ERA5 data.
 
+**Live app (Hungarian UI):** https://weather-forecast-ai-pjrmfbzazlfi8kvlyi6pjw.streamlit.app
+(hosted free on Streamlit Community Cloud. After a period with no visitors it sleeps and takes about 30 seconds to wake.)
+
 ![Dashboard](reports/figures/dashboard_forecast.jpg)
 
 ## Contents
